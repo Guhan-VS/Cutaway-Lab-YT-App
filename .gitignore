@@ -23,11 +23,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# Android build artifacts & local keystore
-android_app/build/
-android_app/*.keystore
-android_app/dist/*.idsig
-
 # Local agent skills & heavy media templates (not needed for app/cloud deploy)
 .agents/
 anti-slop/

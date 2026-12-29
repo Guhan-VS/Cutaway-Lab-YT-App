@@ -237,19 +237,18 @@
           <div class="settings-grid">
             <div class="panel qr-panel">
               <h2>Open on Your Phone</h2>
-              <p class="muted-text">Scan with your phone camera on the same Wi-Fi, or install the native Android APK directly.</p>
+              <p class="muted-text">Scan with your phone camera on the same Wi-Fi, or add the web app to your home screen.</p>
               <div class="qr-frame">
                 <img id="mobile-qr-img" width="200" height="200" alt="QR code to open Cutaway Lab Studio on your phone">
               </div>
               <div class="copy-url-row">
                 <code id="mobile-url-text">Loading URL...</code>
                 <button type="button" class="secondary-btn small-btn" id="copy-url-btn">Copy URL</button>
-                <a href="/api/apk" class="primary-btn small-btn" id="download-apk-link" download="ConceptCast.apk">Download Android APK</a>
               </div>
               <div class="field server-url-field">
                 <label for="set-server-url">Studio Server URL (Wi-Fi or remote HTTPS tunnel)</label>
-                <input id="set-server-url" type="url" inputmode="url" placeholder="http://10.27.255.103:8000 or https://your-tunnel.trycloudflare.com">
-                <small class="field-hint" id="server-url-hint">Works offline inside the Android app. Set a Tailscale or Cloudflare Tunnel URL to sync away from home Wi-Fi.</small>
+                <input id="set-server-url" type="url" inputmode="url" placeholder="http://10.27.255.103:8000 or https://your-backend.onrender.com">
+                <small class="field-hint" id="server-url-hint">Set your Render, Railway, Tailscale, or Cloudflare Tunnel URL to connect from anywhere.</small>
                 <div class="btn-row">
                   <button type="button" class="secondary-btn small-btn" id="save-server-url-btn">Connect Server</button>
                   <button type="button" class="ghost-btn small-btn" id="reset-server-url-btn">Use Default</button>

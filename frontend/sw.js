@@ -29,11 +29,10 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   const url = new URL(req.url);
 
-  // Never cache video streams, voice previews, APK downloads, or mutations
+  // Never cache video streams, voice previews, or mutations
   if (
     req.method !== "GET" ||
     (url.pathname.startsWith("/api/videos/") && url.pathname.endsWith("/stream")) ||
-    url.pathname === "/api/apk" ||
     url.pathname === "/api/voices/preview"
   ) {
     return;

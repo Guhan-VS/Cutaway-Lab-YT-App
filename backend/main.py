@@ -196,20 +196,6 @@ def get_mobile_qr() -> Response:
     return Response(content=buf.getvalue(), media_type="image/png")
 
 
-@app.get("/api/apk")
-def download_android_apk():
-    from backend.config import BASE_DIR
-
-    apk_path = BASE_DIR / "android_app" / "dist" / "ConceptCast.apk"
-    if not apk_path.exists():
-        raise HTTPException(status_code=404, detail="ConceptCast.apk has not been built yet.")
-    return FileResponse(
-        apk_path,
-        media_type="application/vnd.android.package-archive",
-        filename="ConceptCast.apk",
-    )
-
-
 @app.get("/api/topics", dependencies=[Depends(require_pin)])
 def api_list_topics(status: str | None = None) -> dict[str, Any]:
     return {"topics": list_topics(status=status)}

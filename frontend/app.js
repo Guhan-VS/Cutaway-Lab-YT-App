@@ -115,14 +115,6 @@
   }
 
   function getApiBase() {
-    if (window.CutawayNative && typeof window.CutawayNative.getServerUrl === "function") {
-      try {
-        const nativeUrl = normalizeBaseUrl(window.CutawayNative.getServerUrl());
-        if (nativeUrl) return nativeUrl;
-      } catch {
-        // Fallback to localStorage
-      }
-    }
     const saved = normalizeBaseUrl(localStorage.getItem(API_BASE_KEY) || "");
     if (saved) return saved;
     const injected = normalizeBaseUrl(window.CUTAWAY_API_BASE || "");
@@ -137,13 +129,6 @@
     } else {
       localStorage.removeItem(API_BASE_KEY);
     }
-    if (window.CutawayNative && typeof window.CutawayNative.setServerUrl === "function" && clean) {
-      try {
-        window.CutawayNative.setServerUrl(clean);
-      } catch {
-        // Ignore bridge error
-      }
-    }
     syncStaticServerLinks();
     return clean;
   }
@@ -157,14 +142,9 @@
 
   function syncStaticServerLinks() {
     const base = getApiBase();
-    const apkLink = el("download-apk-link");
-    if (apkLink) {
-      apkLink.href = apiUrl("/api/apk");
-      apkLink.hidden = isBundledShell && !base;
-    }
     const qrImg = el("mobile-qr-img");
     if (qrImg) {
-      if (!isBundledShell || base) {
+      if (window.location.protocol !== "file:" || base) {
         qrImg.src = apiUrl("/api/qr");
         qrImg.hidden = false;
       } else {
@@ -1380,24 +1360,10 @@
   }
 
   function registerSW() {
-    if (!isBundledShell && "serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
   }
-
-  // Expose native Android shell bridge hooks
-  window.CutawayApp = {
-    setServerUrl(url) {
-      setApiBase(url);
-      refreshAll().then(() => syncOfflineQueue(true));
-    },
-    refresh() {
-      refreshAll();
-    },
-    syncNow() {
-      syncOfflineQueue(false);
-    },
-  };
 
   // Boot: hydrate cached UI immediately so app opens instantaneously offline or online
   applyTheme(localStorage.getItem(THEME_KEY) || "dark");
