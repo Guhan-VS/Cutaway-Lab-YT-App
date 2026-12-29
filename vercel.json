@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "outputDirectory": "frontend",
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/((?!icons/|styles\\.css|app\\.js|manifest\\.json|sw\\.js).*)", "destination": "/index.html" }
+  ]
+}

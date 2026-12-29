@@ -1,0 +1,34 @@
+# Secrets & local credentials
+.env
+data/secrets/*.json
+!data/secrets/.gitkeep
+
+# Local database & generated media
+data/studio.db
+data/studio.db-*
+data/videos/*
+!data/videos/.gitkeep
+data/voice_previews/
+data/verify_shots/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Frontend / OS
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Android build artifacts & local keystore
+android_app/build/
+android_app/*.keystore
+android_app/dist/*.idsig
+
+# Local agent skills & heavy media templates (not needed for app/cloud deploy)
+.agents/
+anti-slop/
+skills-lock.json

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11161D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Cutaway Lab Shorts Studio</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Desktop / Tablet Side Rail -->
+    <aside class="side-rail" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-text">
+          <span class="brand-name">Cutaway Lab</span>
+          <span class="brand-sub" id="rail-yt-sub">Shorts Studio</span>
+        </div>
+      </div>
+
+      <nav class="rail-nav" aria-label="Studio views">
+        <button type="button" class="nav-item active" data-view="review">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>
+          <span>Review</span>
+          <span class="nav-count" id="rail-review-count" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="queue">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M9 6h12M9 12h12M9 18h12M4 6h1M4 12h1M4 18h1"/></svg>
+          <span>Topic Queue</span>
+          <span class="nav-count" id="rail-queue-count" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="activity">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" d="M2 12h5l3-7 4 14 3-7h5"/></svg>
+          <span>Activity</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="9" width="6" height="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="conn-chip" id="rail-conn-chip" role="status" aria-live="polite">
+          <span class="conn-dot" aria-hidden="true"></span>
+          <span id="rail-conn-text">Checking...</span>
+        </div>
+        <button type="button" class="ghost-btn theme-toggle-btn" id="theme-toggle-desktop" aria-label="Toggle light or dark theme">
+          <span id="theme-toggle-label">Light mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="content-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <div class="brand-mark small" aria-hidden="true"></div>
+            <span class="mobile-brand-name">Cutaway Lab Shorts</span>
+          </div>
+          <h1 id="page-title">Review Shorts</h1>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="status-pill" id="mobile-conn-btn" aria-label="Check internet connection status">
+            <span class="conn-dot" aria-hidden="true"></span>
+            <span id="mobile-conn-text">Checking</span>
+          </button>
+          <button type="button" class="icon-btn" id="refresh-btn" aria-label="Refresh studio data" title="Refresh">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Offline / Pending Sync Banner -->
+      <div class="sync-banner" id="offline-banner" role="alert" hidden>
+        <span id="offline-banner-text">Offline mode. Approvals are saved on this device and will sync when connected.</span>
+        <div class="banner-actions">
+          <button type="button" class="banner-btn" id="banner-check-btn" hidden>Check now</button>
+          <button type="button" class="banner-btn" id="sync-now-btn" hidden>Sync now</button>
+        </div>
+      </div>
+
+      <main id="main-content" class="main-scroll">
+        <!-- VIEW 1: REVIEW -->
+        <section id="view-review" class="view active" aria-labelledby="page-title">
+          <div class="filter-bar-wrap">
+            <div class="filter-bar" role="tablist" aria-label="Filter videos by status">
+              <button type="button" role="tab" class="filter-chip active" data-filter="all" aria-selected="true">All <span class="chip-n" data-count="all">0</span></button>
+              <button type="button" role="tab" class="filter-chip" data-filter="pending_review" aria-selected="false">Pending <span class="chip-n" data-count="pending_review">0</span></button>
+              <button type="button" role="tab" class="filter-chip" data-filter="generating" aria-selected="false">Building <span class="chip-n" data-count="generating">0</span></button>
+              <button type="button" role="tab" class="filter-chip" data-filter="approved" aria-selected="false">Approved <span class="chip-n" data-count="approved">0</span></button>
+              <button type="button" role="tab" class="filter-chip" data-filter="published" aria-selected="false">Published <span class="chip-n" data-count="published">0</span></button>
+              <button type="button" role="tab" class="filter-chip" data-filter="rejected" aria-selected="false">Rejected <span class="chip-n" data-count="rejected">0</span></button>
+            </div>
+          </div>
+
+          <div id="videos-state" class="state-box" hidden></div>
+          <div id="videos-list" class="video-grid" aria-live="polite"></div>
+        </section>
+
+        <!-- VIEW 2: QUEUE -->
+        <section id="view-queue" class="view" hidden>
+          <div class="queue-layout">
+            <form id="topic-form" class="panel form-panel" novalidate>
+              <div class="panel-head">
+                <h2>Add Short Topic</h2>
+                <p class="muted-text">Every video generates natively in 9:16 vertical Shorts format (720×1280, under 60s) with animated cutaways and realistic voice.</p>
+              </div>
+
+              <div class="preset-row" aria-label="Channel style presets">
+                <button type="button" class="preset-btn active" data-preset="roblox_explainer">Roblox-Style Concept</button>
+                <button type="button" class="preset-btn" data-preset="cutaway_explainer">Curiosity Cutaway</button>
+                <button type="button" class="preset-btn" data-preset="anime_breakdown">Anime Explained</button>
+                <button type="button" class="preset-btn" data-preset="science_of_fails">Science of Stupid</button>
+              </div>
+
+              <div class="field">
+                <label for="topic-title">Concept title</label>
+                <input id="topic-title" name="title" type="text" required maxlength="140" placeholder="e.g. Why Doubling Speed Makes Crashes 4x Harder">
+              </div>
+
+              <div class="field">
+                <label for="topic-notes">Explanation angle or figure notes</label>
+                <textarea id="topic-notes" name="notes" rows="3" placeholder="Optional: analogies, formulas, or specific steps you want drawn"></textarea>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="topic-category">Category</label>
+                  <input id="topic-category" name="category" type="text" placeholder="Roblox Real-World Physics" value="Roblox Real-World Physics">
+                </div>
+                <div class="field">
+                  <label for="topic-template">Figure template</label>
+                  <select id="topic-template" name="template"></select>
+                </div>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="topic-format">Format</label>
+                  <select id="topic-format" name="format">
+                    <option value="9x16" selected>9:16 YouTube Short</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="topic-theme">Visual theme</label>
+                  <select id="topic-theme" name="theme"></select>
+                </div>
+                <div class="field">
+                  <label for="topic-duration">Short length</label>
+                  <select id="topic-duration" name="target_seconds">
+                    <option value="30">~30 sec</option>
+                    <option value="45" selected>~45 sec</option>
+                    <option value="55">~55 sec</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="topic-voice">Realistic narrator voice</label>
+                <div class="voice-picker-row">
+                  <select id="topic-voice" name="voice"></select>
+                  <button type="button" class="secondary-btn small-btn" id="preview-voice-btn">Preview Voice</button>
+                </div>
+                <audio id="voice-preview-audio" controls hidden></audio>
+                <small class="field-hint" id="voice-preview-hint">Pick a neural voice and tap Preview Voice to hear it before generating.</small>
+              </div>
+
+              <div class="field">
+                <label for="topic-privacy">Upload privacy</label>
+                <select id="topic-privacy" name="privacy">
+                  <option value="unlisted">Unlisted (recommended for first review)</option>
+                  <option value="private">Private</option>
+                  <option value="public">Public</option>
+                </select>
+              </div>
+
+              <div class="form-error" id="topic-form-error" role="alert" hidden></div>
+
+              <div class="btn-row">
+                <button type="submit" class="primary-btn" id="queue-submit-btn">Add to Queue</button>
+                <button type="button" class="secondary-btn" id="generate-now-btn">Queue &amp; Generate Now</button>
+              </div>
+            </form>
+
+            <div class="panel queue-list-panel">
+              <div class="panel-head">
+                <h2>Topic Queue</h2>
+                <p class="muted-text" id="queue-summary">Loading queue...</p>
+              </div>
+              <div id="topics-state" class="state-box" hidden></div>
+              <div id="topics-list" class="topic-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ACTIVITY -->
+        <section id="view-activity" class="view" hidden>
+          <div class="activity-grid">
+            <div class="panel status-summary-panel">
+              <h2>Pipeline Status</h2>
+              <dl class="kv-list">
+                <div><dt>App version</dt><dd id="act-version">2.1.0</dd></div>
+                <div><dt>Internet</dt><dd id="act-internet">Checking...</dd></div>
+                <div><dt>Worker state</dt><dd id="act-worker">Checking...</dd></div>
+                <div><dt>AI Script Engine</dt><dd id="act-script">Checking...</dd></div>
+                <div><dt>Realistic Voice</dt><dd id="act-voice">Checking...</dd></div>
+                <div><dt>YouTube Channel</dt><dd id="act-youtube">Checking...</dd></div>
+                <div><dt>Pending offline actions</dt><dd id="act-offline-count">0</dd></div>
+              </dl>
+              <div class="btn-row">
+                <button type="button" class="secondary-btn" id="check-net-btn">Check Internet Now</button>
+              </div>
+            </div>
+
+            <div class="panel events-panel">
+              <div class="panel-head">
+                <h2>Recent Events</h2>
+                <p class="muted-text">Live log from generation, review, connectivity, and YouTube upload workers.</p>
+              </div>
+              <div id="events-state" class="state-box" hidden></div>
+              <ul id="events-list" class="event-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SETTINGS -->
+        <section id="view-settings" class="view" hidden>
+          <div class="settings-grid">
+            <div class="panel qr-panel">
+              <h2>Open on Your Phone</h2>
+              <p class="muted-text">Scan with your phone camera on the same Wi-Fi, or install the native Android APK directly.</p>
+              <div class="qr-frame">
+                <img id="mobile-qr-img" width="200" height="200" alt="QR code to open Cutaway Lab Studio on your phone">
+              </div>
+              <div class="copy-url-row">
+                <code id="mobile-url-text">Loading URL...</code>
+                <button type="button" class="secondary-btn small-btn" id="copy-url-btn">Copy URL</button>
+                <a href="/api/apk" class="primary-btn small-btn" id="download-apk-link" download="ConceptCast.apk">Download Android APK</a>
+              </div>
+              <div class="field server-url-field">
+                <label for="set-server-url">Studio Server URL (Wi-Fi or remote HTTPS tunnel)</label>
+                <input id="set-server-url" type="url" inputmode="url" placeholder="http://10.27.255.103:8000 or https://your-tunnel.trycloudflare.com">
+                <small class="field-hint" id="server-url-hint">Works offline inside the Android app. Set a Tailscale or Cloudflare Tunnel URL to sync away from home Wi-Fi.</small>
+                <div class="btn-row">
+                  <button type="button" class="secondary-btn small-btn" id="save-server-url-btn">Connect Server</button>
+                  <button type="button" class="ghost-btn small-btn" id="reset-server-url-btn">Use Default</button>
+                </div>
+              </div>
+            </div>
+
+            <form id="settings-form" class="panel">
+              <h2>Automation &amp; AI Settings</h2>
+
+              <label class="toggle-row" for="set-auto-gen">
+                <span>
+                  <strong>Auto-generate when online</strong>
+                  <small>Builds queued concept videos whenever internet is available</small>
+                </span>
+                <input id="set-auto-gen" type="checkbox">
+              </label>
+
+              <label class="toggle-row" for="set-auto-upload">
+                <span>
+                  <strong>Auto-upload approved videos</strong>
+                  <small>Publishes approved videos to your connected YouTube channel when online</small>
+                </span>
+                <input id="set-auto-upload" type="checkbox">
+              </label>
+
+              <div class="field">
+                <label for="set-gemini-key">Gemini API key</label>
+                <input id="set-gemini-key" type="password" autocomplete="off" placeholder="Paste key from Google AI Studio (leave blank to keep current)">
+                <small class="field-hint" id="gemini-status-hint">Checking status...</small>
+              </div>
+
+              <div class="field">
+                <label for="set-elevenlabs-key">Optional ElevenLabs API key</label>
+                <input id="set-elevenlabs-key" type="password" autocomplete="off" placeholder="Optional ultra-realistic voice key (leave blank to keep current)">
+                <small class="field-hint" id="elevenlabs-status-hint">Checking status...</small>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="set-default-format">Default format</label>
+                  <select id="set-default-format">
+                    <option value="9x16" selected>9:16 YouTube Short</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="set-default-privacy">Default privacy</label>
+                  <select id="set-default-privacy">
+                    <option value="unlisted">Unlisted</option>
+                    <option value="private">Private</option>
+                    <option value="public">Public</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="set-pin">Optional mobile approval PIN</label>
+                <input id="set-pin" type="password" inputmode="numeric" placeholder="Leave blank for open local Wi-Fi access">
+              </div>
+
+              <div class="btn-row">
+                <button type="submit" class="primary-btn">Save Settings</button>
+                <button type="button" class="secondary-btn" id="theme-toggle-mobile">Switch Theme</button>
+              </div>
+              <p class="form-feedback" id="settings-feedback" role="status" hidden></p>
+            </form>
+
+            <div class="panel yt-panel">
+              <h2>YouTube Publishing</h2>
+              <div class="yt-channel-card" id="yt-channel-card" hidden>
+                <span class="yt-connected-badge">Connected</span>
+                <strong id="yt-channel-name"></strong>
+                <small class="muted-text" id="yt-channel-id"></small>
+              </div>
+              <p class="muted-text" id="yt-status-text">Checking YouTube connection...</p>
+
+              <div class="field">
+                <label for="yt-secret-file">Upload Google OAuth client_secret.json</label>
+                <input id="yt-secret-file" type="file" accept=".json,application/json">
+                <small class="field-hint">OAuth Desktop App client with YouTube Data API v3 enabled.</small>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="primary-btn" id="yt-connect-btn">Connect YouTube</button>
+                <button type="button" class="danger-outline-btn" id="yt-disconnect-btn" hidden>Disconnect</button>
+              </div>
+              <p class="form-feedback" id="yt-feedback" role="status" hidden></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="bnav-item active" data-view="review">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>
+      <span>Review</span>
+    </button>
+    <button type="button" class="bnav-item" data-view="queue">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M9 6h12M9 12h12M9 18h12M4 6h1M4 12h1M4 18h1"/></svg>
+      <span>Queue</span>
+    </button>
+    <button type="button" class="bnav-item" data-view="activity">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" d="M2 12h5l3-7 4 14 3-7h5"/></svg>
+      <span>Activity</span>
+    </button>
+    <button type="button" class="bnav-item" data-view="settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="9" width="6" height="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- Video Review Modal / Sheet -->
+  <dialog id="review-modal" class="review-dialog" aria-labelledby="modal-video-title">
+    <div class="modal-header">
+      <div>
+        <span class="modal-status-label" id="modal-status-label">Pending review</span>
+        <h2 id="modal-video-title">Video Review</h2>
+      </div>
+      <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close review panel">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="player-wrap" id="modal-player-wrap">
+        <video id="modal-video-player" controls playsinline preload="metadata" width="1280" height="720"></video>
+      </div>
+
+      <div class="modal-meta-strip" id="modal-meta-strip"></div>
+
+      <!-- YouTube Published Link (hidden until live) -->
+      <a id="modal-yt-link" class="yt-live-link" target="_blank" rel="noopener noreferrer" hidden>Watch on YouTube</a>
+
+      <!-- Scene-by-scene Figure Storyboard Breakdown -->
+      <div class="storyboard-section">
+        <div class="section-head-row">
+          <h3>Figure Storyboard Verification</h3>
+          <span class="muted-text" id="modal-scene-count"></span>
+        </div>
+        <div id="modal-storyboard" class="storyboard-list"></div>
+      </div>
+
+      <!-- Editable YouTube Metadata -->
+      <div class="metadata-section">
+        <h3>Publish Details</h3>
+        <div class="field">
+          <label for="rev-title">YouTube title</label>
+          <input id="rev-title" type="text" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="rev-desc">Description</label>
+          <textarea id="rev-desc" rows="4"></textarea>
+        </div>
+        <div class="field-grid-2">
+          <div class="field">
+            <label for="rev-tags">Tags (comma separated)</label>
+            <input id="rev-tags" type="text" placeholder="explainer, concept, learning">
+          </div>
+          <div class="field">
+            <label for="rev-privacy">Visibility</label>
+            <select id="rev-privacy">
+              <option value="unlisted">Unlisted</option>
+              <option value="private">Private</option>
+              <option value="public">Public</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rev-note">Review note (optional)</label>
+          <input id="rev-note" type="text" placeholder="e.g. Clear diagram flow, approved for channel">
+        </div>
+        <div class="btn-row wrap">
+          <button type="button" class="secondary-btn small-btn" id="rev-save-meta-btn">Save Metadata</button>
+          <button type="button" class="secondary-btn small-btn" id="rev-regen-btn">Regenerate Short</button>
+          <button type="button" class="danger-outline-btn small-btn" id="rev-delete-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="danger-btn" id="rev-reject-btn">Reject</button>
+      <button type="button" class="approve-btn" id="rev-approve-btn">Approve &amp; Publish</button>
+    </div>
+  </dialog>
+
+  <!-- Optional PIN Prompt Modal -->
+  <dialog id="pin-modal" class="pin-dialog" aria-labelledby="pin-title">
+    <h2 id="pin-title">Enter Studio PIN</h2>
+    <p class="muted-text">This studio requires your approval PIN to view or publish videos.</p>
+    <form id="pin-form">
+      <div class="field">
+        <label for="pin-input">PIN</label>
+        <input id="pin-input" type="password" inputmode="numeric" required autocomplete="off">
+      </div>
+      <div class="form-error" id="pin-error" role="alert" hidden></div>
+      <button type="submit" class="primary-btn full-width">Unlock Studio</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
